@@ -1,3 +1,5 @@
+**This package has moved.** WarpPipe is now part of [Warp Studio](https://github.com/gregory-richard/ComfyUI-WarpStudio). Install Warp Studio from the ComfyUI Manager.
+
 ![WarpPipe](assets/registry/banner.png)
 
 # WarpPipe

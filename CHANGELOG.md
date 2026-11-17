@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [5.1.0] - 2026-11-18
+
+This is the last release of WarpPipe. It continues as part of Warp Studio.
+
+### Added
+
+- **A notice on every page load**: a toast says that WarpPipe has moved to Warp Studio and will get no more updates
+
+### Changed
+
+- **WarpPipe switches itself off when Warp Studio is installed**: no nodes, no web files and no routes load, and one line in the log says so. You can then uninstall WarpPipe
+
 ## [5.0.0] - 2026-11-12
 
 This release also brings everything listed under 4.2.0, which was not released on its own.
