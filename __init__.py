@@ -1,9 +1,11 @@
 """
 ComfyUI entrypoint for WarpPipe.
 
-This is the last release. When Warp Studio is installed, the package stays off:
-no nodes, no web directory, no routes. warp_pipe registers its routes when it is
-imported, so it is only imported when Warp Studio is absent.
+This is the last release. When Warp Studio is installed and will run, the package
+stays off: no nodes, no web directory, no routes. Warp Studio switches itself off
+while a Civitai Updater before 1.10.0 is active, so WarpPipe then stays on.
+warp_pipe registers its routes when it is imported, so it is only imported when
+the package stays on.
 """
 
 import logging
@@ -11,20 +13,21 @@ import logging
 _log = logging.getLogger(__name__)
 
 
-def _successor_installed():
+def _warp_studio_takes_over():
     try:
         import folder_paths  # type: ignore
 
         if __package__:
-            from .successor import warp_studio_installed
+            from .successor import warp_studio_takes_over
         else:
             # Support direct import smoke tests from the node-pack root.
-            from successor import warp_studio_installed
+            from successor import warp_studio_takes_over
 
         from pathlib import Path
 
-        return warp_studio_installed(
-            [Path(p) for p in folder_paths.get_folder_paths("custom_nodes")]
+        return warp_studio_takes_over(
+            [Path(p) for p in folder_paths.get_folder_paths("custom_nodes")],
+            Path(__file__).resolve().parent,
         )
     except ImportError:
         return False  # not running inside ComfyUI
@@ -33,7 +36,7 @@ def _successor_installed():
         return False
 
 
-if _successor_installed():
+if _warp_studio_takes_over():
     NODE_CLASS_MAPPINGS = {}
     NODE_DISPLAY_NAME_MAPPINGS = {}
     __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS"]
