@@ -12,7 +12,7 @@ This is the last release of WarpPipe. It continues as part of Warp Studio.
 
 ### Changed
 
-- **WarpPipe switches itself off when Warp Studio is installed**: no nodes, no web files and no routes load, and one line in the log says so. You can then uninstall WarpPipe
+- **WarpPipe switches itself off when Warp Studio is installed and will run**: no nodes, no web files and no routes load, and one line in the log says so. You can then uninstall WarpPipe; its data lives in ComfyUI's user folder and stays. While an older Civitai Updater (before 1.10.0) still keeps Warp Studio switched off, WarpPipe stays on, so your nodes never go missing
 
 ## [5.0.0] - 2026-11-12
 
