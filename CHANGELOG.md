@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [5.1.0] - 2026-11-18
+## [5.1.0] - 2026-12-05
 
 This is the last release of WarpPipe. It continues as part of Warp Studio.
 

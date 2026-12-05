@@ -91,6 +91,13 @@ def test_an_old_updater_clone_keeps_it_on(tmp_path):
     assert warp_studio_takes_over([tmp_path], tmp_path / "warppipe") is False
 
 
+def test_an_old_updater_named_in_capitals_keeps_it_on(tmp_path):
+    # Warp Studio lowercases the name before it decides to stay off.
+    _write_warp_studio(tmp_path)
+    _write_pyproject(tmp_path / "civitai-updater", "Civitai-Updater", "1.9.2")
+    assert warp_studio_takes_over([tmp_path], tmp_path / "warppipe") is False
+
+
 def test_a_disabled_old_updater_does_not_count(tmp_path):
     _write_warp_studio(tmp_path)
     _write_pyproject(tmp_path / ".disabled" / "civitai-updater", "civitai-updater", "1.9.2")
